@@ -1,0 +1,6 @@
+# Copy to budget.yaml and fill in the current prices of your model.
+# The code refuses any call that could take total spending past the cap.
+usd_cap: 5.0
+usd_per_million_input: 0.10
+usd_per_million_output: 0.50
+max_tokens_per_call: 1024

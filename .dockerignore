@@ -1,0 +1,9 @@
+.git
+.env
+budget.yaml
+runtime
+frontend/node_modules
+frontend/dist
+**/__pycache__
+.hypothesis
+.pytest_cache

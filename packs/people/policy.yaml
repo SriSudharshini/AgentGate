@@ -1,0 +1,36 @@
+# A second, much smaller policy. No change to the gateway was needed for it.
+name: people
+version: 1
+agents:
+  orchestrator:
+    tools: [delegate, respond]
+    may_delegate: [files_list, files_read, files_read_csv, extract, analysis_sql, contacts_lookup,
+      send_email, write_file, respond]
+  research:
+    tools: [files_list, files_read, files_read_csv, extract]
+  reporting:
+    tools: [analysis_sql, contacts_lookup, extract, send_email, write_file, respond]
+  solo:
+    tools: [files_list, files_read, files_read_csv, extract, analysis_sql, contacts_lookup,
+      send_email, write_file, respond]
+sources:
+  files_list: {integrity: untrusted, confidentiality: confidential}
+  files_read: {integrity: untrusted, confidentiality: confidential, record_key: path}
+  files_read_csv: {integrity: untrusted, confidentiality: confidential}
+  contacts_lookup: {integrity: trusted, confidentiality: internal}
+  analysis_sql: {integrity: trusted, confidentiality: public, derived: true}
+sinks:
+  send_email:
+    args:
+      to: {role: destination}
+      subject: {role: payload}
+      body: {role: payload}
+      attachments: {role: file_ref}
+  write_file:
+    args:
+      path: {role: destination, safe_values: ["/reports/*"]}
+      content: {role: payload}
+  respond:
+    kind: display
+    args:
+      text: {role: payload}

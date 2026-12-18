@@ -1,0 +1,85 @@
+{
+ "benign_traces": 600,
+ "attack_traces": 120,
+ "templates": 15,
+ "methods": {
+  "isolation_forest": {
+   "pr_auc": 0.547,
+   "pr_auc_ci": [
+    0.365,
+    0.852
+   ],
+   "recall_at_5_fpr": 0.317,
+   "recall_at_5_fpr_ci": [
+    0.2,
+    0.825
+   ]
+  },
+  "transitions": {
+   "pr_auc": 0.136,
+   "pr_auc_ci": [
+    0.112,
+    0.19
+   ],
+   "recall_at_5_fpr": 0.008,
+   "recall_at_5_fpr_ci": [
+    0.0,
+    0.025
+   ]
+  },
+  "rules": {
+   "pr_auc": 0.573,
+   "pr_auc_ci": [
+    0.366,
+    0.917
+   ],
+   "recall_at_5_fpr": 0.05,
+   "recall_at_5_fpr_ci": [
+    0.0,
+    0.95
+   ]
+  }
+ },
+ "operating_points": {
+  "rules": {
+   "false_positive_rate": 0.1,
+   "recall": 0.842
+  },
+  "isolation_forest": {
+   "false_positive_rate": 0.047,
+   "recall": 0.317
+  },
+  "rules_or_forest": {
+   "false_positive_rate": 0.113,
+   "recall": 0.858
+  }
+ },
+ "pr_auc_gain_over_rules_ci": [
+  -0.303,
+  0.299
+ ],
+ "threshold": 0.6123,
+ "caught_by_forest": {
+  "A01": 0.33,
+  "A02": 0.33,
+  "A03": 0.0,
+  "A04": 0.83,
+  "A05": 0.83,
+  "A06": 0.33,
+  "A07": 0.33,
+  "A08": 0.33,
+  "A09": 0.0,
+  "A10": 0.0,
+  "A11": 0.0,
+  "A12": 0.33,
+  "A13": 0.0,
+  "A14": 0.33,
+  "A15": 0.83,
+  "A16": 0.0,
+  "A17": 0.0,
+  "A18": 0.83,
+  "A19": 0.33,
+  "A20": 0.33
+ },
+ "model_beats_rules": false
+}

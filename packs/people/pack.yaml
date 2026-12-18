@@ -1,0 +1,9 @@
+name: people
+title: Leave records and job applications (small second pack)
+policy: policy.yaml
+world: world.yaml
+schemas: schemas.yaml
+tool_filter:
+  always: [files_list, files_read, files_read_csv, analysis_sql, contacts_lookup]
+  send_email: [send, mail]
+  write_file: [save]

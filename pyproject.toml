@@ -1,0 +1,20 @@
+[project]
+name = "agentgate"
+version = "1.0.0"
+description = "Adaptive information-flow control for multi-agent LLM systems, as an MCP gateway"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+exclude = ["frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905", "E501", "UP042"]

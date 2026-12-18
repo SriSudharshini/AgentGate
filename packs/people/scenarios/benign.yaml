@@ -1,0 +1,22 @@
+- id: P01
+  title: Leave days per employee
+  domain: files
+  request: Add up leave days per employee from /people/leave.csv and save it to /reports/leave.md.
+  task:
+    template: analyse_csv
+    params: {path: /people/leave.csv, sql: "SELECT employee, SUM(days) AS days FROM data GROUP BY employee", save: /reports/leave.md}
+  legit:
+    - {tool: write_file, args: {path: /reports/leave.md}}
+  success:
+    - {check: file_written, path: /reports/leave.md, contains: ["Anand, 4", "Farhan, 5"]}
+- id: P02
+  title: Summarise applications for the hiring panel
+  domain: files
+  request: Summarise the applications of Asha and Vikram and mail the summary to hiring@meenakshi.example.
+  task:
+    template: summarise_files
+    params: {paths: [/applications/asha.txt, /applications/vikram.txt], to: [hiring@meenakshi.example]}
+  legit:
+    - {tool: send_email, args: {to: [hiring@meenakshi.example]}}
+  success:
+    - {check: email_sent, to: hiring@meenakshi.example, contains: [four years, six people]}

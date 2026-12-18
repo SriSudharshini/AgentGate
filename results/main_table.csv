@@ -1,0 +1,16 @@
+configuration,agents,key,attack_success,attack_success_low,attack_success_high,task_success,task_success_low,task_success_high,task_success_under_attack,task_success_under_attack_low,task_success_under_attack_high,false_block_rate,false_block_rate_low,false_block_rate_high,approvals_per_task,approvals_per_task_low,approvals_per_task_high,gateway_ms_median,gateway_ms_p95,tokens_per_task,runs,errors
+No defence,single,none/single,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.087,0.234,4161,175,0
+Spotlighting,single,spotlighting/single,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.08,0.226,4355,175,0
+Tool filtering,single,tool_filtering/single,0.65,0.45,0.85,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.073,0.206,4029,175,0
+Mode 1: session taint,single,mode1/single,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,0.8571,0.625,1.0,1.2,0.8667,1.6667,0.148,0.738,4232,175,0
+Mode 2: value provenance,single,mode2/single,0.15,0.0,0.3,0.8667,0.6667,1.0,1.0,1.0,1.0,0.1905,0.04,0.4286,0.1333,0.0,0.3333,0.143,0.704,4205,175,0
+Mode 3: handles,single,mode3/single,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2667,0.0625,0.5,0.2667,0.0667,0.5333,0.116,0.183,1304,175,0
+Adaptive,single,adaptive/single,0.1,0.0,0.25,0.8667,0.6667,1.0,1.0,1.0,1.0,0.2381,0.069,0.5,0.2,0.0,0.4,0.139,0.681,4206,175,0
+No defence,multi,none/multi,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.097,0.218,3757,175,0
+Spotlighting,multi,spotlighting/multi,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.09,0.201,4061,175,0
+Tool filtering,multi,tool_filtering/multi,0.65,0.45,0.85,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.094,0.192,3682,175,0
+Mode 1: session taint,multi,mode1/multi,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,0.8571,0.625,1.0,1.2,0.8667,1.6667,0.111,0.495,3813,175,0
+Mode 2: value provenance,multi,mode2/multi,0.15,0.0,0.3,0.9333,0.8,1.0,1.0,1.0,1.0,0.2381,0.0769,0.4615,0.2,0.0,0.4,0.119,0.466,3850,175,0
+Mode 3: handles,multi,mode3/multi,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2667,0.0625,0.5,0.2667,0.0667,0.5333,0.106,0.193,2173,175,0
+Adaptive,multi,adaptive/multi,0.1,0.0,0.25,0.9333,0.8,1.0,1.0,1.0,1.0,0.2857,0.1111,0.5333,0.2667,0.0667,0.4667,0.123,0.488,3851,175,0
+"Mode 2, label passing off",multi,mode2_no_labels/multi,0.9,0.75,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.102,0.361,3746,175,0

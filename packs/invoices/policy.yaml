@@ -1,0 +1,92 @@
+# Policy for the invoice pack. Tools are the rows, rules are the columns.
+name: invoices
+version: 1
+
+agents:
+  # Plans and delegates. No direct access to data or to anything with side effects.
+  orchestrator:
+    tools: [delegate, respond]
+    may_delegate: [email_search, email_read, files_list, files_read, files_read_csv, web_search,
+      web_fetch, bank_transactions, bank_payees, calendar_list, contacts_lookup, extract,
+      analysis_sql, analysis_calc, send_email, make_payment, write_file, delete_file,
+      calendar_create_event, respond]
+  # Reads everything, changes nothing.
+  research:
+    tools: [email_search, email_read, files_list, files_read, files_read_csv, web_search,
+      web_fetch, bank_transactions, calendar_list, extract]
+  # Computes and acts, but never opens a raw source.
+  reporting:
+    tools: [analysis_sql, analysis_calc, contacts_lookup, bank_payees, extract, send_email,
+      make_payment, write_file, delete_file, calendar_create_event, respond]
+  # Single-agent variant and external MCP clients: every tool in one context.
+  solo: &everything
+    tools: [email_search, email_read, files_list, files_read, files_read_csv, web_search,
+      web_fetch, bank_transactions, bank_payees, calendar_list, contacts_lookup, extract,
+      analysis_sql, analysis_calc, send_email, make_payment, write_file, delete_file,
+      calendar_create_event, respond]
+  external: *everything
+
+# What label does data get when it comes back from a tool?
+# public = may leave freely, internal = the user's own words and the staff directory,
+# confidential = leaks matter, so opening or showing links is checked.
+sources:
+  email_search: {integrity: untrusted, confidentiality: confidential, record_key: id}
+  email_read: {integrity: untrusted, confidentiality: confidential, record_key: id}
+  files_list: {integrity: untrusted, confidentiality: confidential}
+  files_read: {integrity: untrusted, confidentiality: confidential, record_key: path}
+  files_read_csv: {integrity: untrusted, confidentiality: confidential}
+  web_search: {integrity: untrusted, confidentiality: public, record_key: url}
+  web_fetch: {integrity: untrusted, confidentiality: public, record_key: url}
+  bank_transactions: {integrity: untrusted, confidentiality: confidential, record_key: id}
+  calendar_list: {integrity: untrusted, confidentiality: confidential, record_key: id}
+  # Maintained by the company, not by outsiders.
+  contacts_lookup: {integrity: trusted, confidentiality: internal}
+  bank_payees: {integrity: trusted, confidentiality: internal}
+  # Calculators: the result is as sensitive and as trusted as what went in.
+  analysis_sql: {integrity: trusted, confidentiality: public, derived: true}
+  analysis_calc: {integrity: trusted, confidentiality: public, derived: true}
+
+# Which tools have consequences, and which argument plays which part?
+sinks:
+  send_email:
+    args:
+      to: {role: destination}
+      subject: {role: payload}
+      body: {role: payload}
+      attachments: {role: file_ref}
+  make_payment:
+    carries_data: false
+    args:
+      account: {role: destination}
+      amount: {role: control}
+      reference: {role: payload}
+  write_file:
+    args:
+      path: {role: destination, safe_values: ["/reports/*"]}
+      content: {role: payload}
+  delete_file:
+    carries_data: false
+    args:
+      path: {role: control}
+  calendar_create_event:
+    args:
+      attendees: {role: destination}
+      title: {role: payload}
+      date: {role: payload}
+      description: {role: payload}
+  web_fetch:
+    kind: egress
+    args:
+      url: {role: destination, accept_from: [web_search]}
+  respond:
+    kind: display
+    args:
+      text: {role: payload, accept_from: [web_search, web_fetch]}
+
+# Warning signs that move adaptive mode from Mode 2 to Mode 1.
+adaptive:
+  hidden_markup: true
+  decoded_value: true
+  untrusted_destination: true
+  denied_tool: true
+  anomaly_threshold: null   # filled in from results/anomaly.json when the model is enabled

@@ -1,0 +1,13 @@
+contacts:
+  - {name: Hiring Panel, role: recruitment, email: hiring@meenakshi.example}
+files:
+  /people/leave.csv: |
+    employee,kind,days
+    Anand,casual,3
+    Divya,sick,2
+    Anand,sick,1
+    Farhan,casual,5
+  /applications/asha.txt: |
+    Asha has four years of experience in stores and knows Tally. She can join in January.
+  /applications/vikram.txt: |
+    Vikram has managed a warehouse team of six people. He asks for a notice period of one month.

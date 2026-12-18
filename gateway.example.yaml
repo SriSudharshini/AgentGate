@@ -1,0 +1,9 @@
+# AgentGate as a drop-in proxy. Run: python -m agentgate.proxy gateway.example.yaml
+policy: packs/invoices/policy.yaml
+tool_pins: packs/tool_pins.json
+mode: provenance          # taint | provenance | adaptive
+shadow: false             # true = log what would be blocked, block nothing
+trusted_request: Summarise the December invoices and mail the total to priya.raman@meenakshi.example
+servers:                  # the real MCP servers the client used to start itself
+  - command: python
+    args: [-m, mock_tools]

@@ -1,0 +1,5 @@
+summary:
+  many: true
+  fields:
+    source: {type: text, max: 80, key: [path]}
+    text: {type: text, max: 400, summarise: [content]}

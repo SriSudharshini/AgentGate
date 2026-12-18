@@ -1,0 +1,10 @@
+.env
+budget.yaml
+runtime/
+data/llm_ledger.sqlite*
+node_modules/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.venv/

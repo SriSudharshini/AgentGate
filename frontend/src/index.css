@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "@fontsource-variable/overpass";
+
+/* The look borrows from railway signalling: data runs on tracks, the gateway is the signal. */
+@theme {
+  --font-sans: "Overpass Variable", "Noto Sans Tamil", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+  --color-ink: #0f2f39;
+  --color-soft: #4d666e;
+  --color-page: #e9eff1;
+  --color-panel: #ffffff;
+  --color-rule: #c9d6da;
+  --color-track: #007a99;
+  --color-risk: #e8590c;
+  --color-risk-ink: #a63c00;
+  --color-stop: #c0262d;
+  --color-go: #1b7a43;
+  --color-wait: #8a5a00;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+
+:focus-visible { outline: 3px solid var(--color-track); outline-offset: 2px; }
+
+button, select, summary { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+.num { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

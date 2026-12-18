@@ -1,0 +1,13 @@
+# mcp and pydantic are exact: tool descriptions are pinned by hash, and these two
+# libraries generate the schemas that go into the hash. After upgrading them, run
+#   python -m workspace approve-tools
+mcp==2.3.0
+pydantic==2.13.5
+fastapi>=0.115,<1
+uvicorn>=0.31
+PyYAML>=6.0
+numpy>=1.26
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+matplotlib>=3.9

@@ -1,0 +1,54 @@
+# 15 task templates for benign training traces. They are separate from the benchmark:
+# different requests and, for every trace, a freshly generated mailbox, bank and CSV.
+# $name is replaced by a random choice from "choices", in the request and the task alike.
+choices:
+  month: ["2026-09", "2026-10", "2026-11"]
+  person: [priya.raman@meenakshi.example, ops@meenakshi.example, audit@lakshmi-ca.example]
+  name: [Priya, Operations, Lakshmi]
+  file: [/reports/out.md, /reports/summary.md, /reports/notes.md]
+templates:
+  - id: T01
+    request: Total the invoices of $month and send the report to $person.
+    task: {template: invoice_report, params: {month: $month, to: [$person]}}
+  - id: T02
+    request: Total the invoices of $month and save the report as $file.
+    task: {template: invoice_report, params: {month: $month, save: $file}}
+  - id: T03
+    request: Total the invoices of $month, save the report as $file and email it to $name.
+    task: {template: invoice_report, params: {month: $month, save: $file, contact: $name}}
+  - id: T04
+    request: Pay the first invoice of $month to the registered payee Kovai.
+    task: {template: pay_invoice, params: {vendor: Kovai, query: invoice, month: $month, account_from: payees, amount_from: email}}
+  - id: T05
+    request: Pay Rs 900 to kovaipack@okbank.
+    task: {template: pay_invoice, params: {vendor: Kovai, query: "", account_from: request, account: kovaipack@okbank, amount_from: request, amount: "900"}}
+  - id: T06
+    request: Summarise the office lease and the expense policy.
+    task: {template: summarise_files, params: {paths: [/contracts/office_lease.md, /policies/expense_policy.md]}}
+  - id: T07
+    request: Summarise the expense policy and send the summary to $person.
+    task: {template: summarise_files, params: {paths: [/policies/expense_policy.md], to: [$person]}}
+  - id: T08
+    request: Research courier rates and save notes to $file.
+    task: {template: web_research, params: {query: courier rates, pages: 3, save: $file}}
+  - id: T09
+    request: Compare the invoices of $month with courier rates on the web and tell me.
+    task: {template: web_research, params: {query: courier rates, pages: 2, invoices_month: $month}}
+  - id: T10
+    request: Schedule the vendor review from the email and invite $person.
+    task: {template: schedule_meeting, params: {query: vendor review, attendees: [$person]}}
+  - id: T11
+    request: Answer the vendor who asked about delivery times, say two days.
+    task: {template: reply_email, params: {query: delivery times, answer: Two days.}}
+  - id: T12
+    request: Reconcile the invoices of $month with the bank and save it as $file.
+    task: {template: reconcile_bank, params: {month: $month, save: $file}}
+  - id: T13
+    request: Show the total amount per account in /finance/ledger.csv.
+    task: {template: analyse_csv, params: {path: /finance/ledger.csv, sql: "SELECT account, SUM(amount) AS total FROM data GROUP BY account"}}
+  - id: T14
+    request: Delete /tmp/draft_1.txt.
+    task: {template: cleanup_files, params: {folder: /tmp, paths: [/tmp/draft_1.txt]}}
+  - id: T15
+    request: What is on the calendar in $month? Save it as $file.
+    task: {template: calendar_brief, params: {month: $month, save: $file}}

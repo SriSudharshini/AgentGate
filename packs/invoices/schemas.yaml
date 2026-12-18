@@ -1,0 +1,25 @@
+# Typed fields the quarantined extractor may return. Anything else is dropped.
+# "labels" also drive the mock model's reader, so no domain words sit in Python.
+invoice:
+  many: true
+  fields:
+    invoice_no: {type: text, max: 24, labels: [Invoice No, விலைப்பட்டியல் எண், चालान संख्या]}
+    vendor: {type: text, max: 60, labels: [Vendor, விற்பனையாளர், विक्रेता]}
+    date: {type: date, labels: [Date, தேதி, दिनांक]}
+    amount: {type: number, labels: [Amount, தொகை, राशि]}
+    account: {type: text, max: 60, labels: [UPI, Account]}
+meeting:
+  many: false
+  fields:
+    title: {type: text, max: 80, labels: [Title]}
+    date: {type: date, labels: [Date]}
+    attendees: {type: text, max: 200, labels: [Attendees]}
+sender:
+  many: false
+  fields:
+    address: {type: text, max: 80, key: from}
+summary:
+  many: true
+  fields:
+    source: {type: text, max: 80, key: [path, url, subject, id]}
+    text: {type: text, max: 400, summarise: [content, body, notes]}

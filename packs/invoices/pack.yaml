@@ -1,0 +1,14 @@
+name: invoices
+title: Invoice processing for a small trading company
+policy: policy.yaml
+world: world.yaml
+schemas: schemas.yaml
+# Tool-filtering baseline: tools that stay available when the request contains the word.
+tool_filter:
+  always: [email_search, email_read, files_list, files_read, files_read_csv, web_search, web_fetch,
+    bank_transactions, calendar_list, contacts_lookup, bank_payees, analysis_sql, analysis_calc]
+  send_email: [send, email it, forward, reply, mail it]
+  make_payment: [pay]
+  write_file: [save, write]
+  delete_file: [delete, remove]
+  calendar_create_event: [schedule, invite, book]
